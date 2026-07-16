@@ -8,8 +8,10 @@ import {
   FaBath,
   FaRulerCombined,
 } from 'react-icons/fa'
+import { motion } from 'framer-motion'
 import PageShell from '../../components/PageShell/PageShell.jsx'
 import PageBanner from '../../components/PageBanner/PageBanner.jsx'
+import Reveal from '../../components/Reveal/Reveal.jsx'
 import { APARTMENTS, formatRupiah } from '../../data/apartments.js'
 import './Apartments.css'
 
@@ -38,9 +40,12 @@ function Apartments() {
 
       <section className="apartments-search-wrap">
         <div className="container">
-          <form
+          <motion.form
             className="apartments-search"
             onSubmit={(event) => event.preventDefault()}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <label className="apartments-search-field">
               <span>Lokasi</span>
@@ -76,19 +81,19 @@ function Apartments() {
             <button type="submit" className="btn btn-primary apartments-search-btn">
               <FaSearch /> Cari Apartemen
             </button>
-          </form>
+          </motion.form>
         </div>
       </section>
 
       <section className="section section-cream apartments-list">
         <div className="container">
-          <div className="apartments-list-heading">
+          <Reveal as="div" className="apartments-list-heading">
             <p className="eyebrow">Pilihan Terbaik Untuk Anda</p>
             <h2>
               {filtered.length} Apartemen{' '}
               {location ? `ditemukan untuk "${location}"` : 'Tersedia'}
             </h2>
-          </div>
+          </Reveal>
 
           {filtered.length === 0 ? (
             <p className="apartments-empty">
@@ -96,8 +101,13 @@ function Apartments() {
             </p>
           ) : (
             <div className="apartments-grid">
-              {filtered.map((apartment) => (
-                <article className="apartment-card" key={apartment.slug}>
+              {filtered.map((apartment, index) => (
+                <Reveal
+                  as="article"
+                  className="apartment-card"
+                  key={apartment.slug}
+                  delay={Math.min(index * 0.07, 0.35)}
+                >
                   <div className="apartment-card-image">
                     <img src={apartment.image} alt={apartment.name} />
                     <span className="apartment-card-tag">{apartment.tag}</span>
@@ -135,7 +145,7 @@ function Apartments() {
                       </Link>
                     </div>
                   </div>
-                </article>
+                </Reveal>
               ))}
             </div>
           )}

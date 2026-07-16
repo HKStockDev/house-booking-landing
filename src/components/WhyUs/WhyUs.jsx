@@ -1,6 +1,8 @@
 import { FaPlay, FaQuoteLeft, FaCheckCircle } from 'react-icons/fa'
 import { PiShieldCheckLight, PiListChecksLight, PiChatCircleTextLight } from 'react-icons/pi'
+import { motion } from 'framer-motion'
 import { IMAGES } from '../../data/images.js'
+import Reveal from '../Reveal/Reveal.jsx'
 import './WhyUs.css'
 
 const HIGHLIGHTS = [
@@ -33,7 +35,7 @@ function WhyUs() {
     <section className="section section-dark why-us">
       <div className="container">
         <div className="why-us-grid">
-          <div className="why-us-main">
+          <Reveal as="div" className="why-us-main" direction="right">
             <div className="dot-grid why-us-dots" aria-hidden="true">
               {Array.from({ length: 24 }).map((_, i) => (
                 <span key={i} />
@@ -53,20 +55,26 @@ function WhyUs() {
               </div>
 
               <ul className="why-us-list">
-                {HIGHLIGHTS.map((item) => (
-                  <li key={item.title}>
+                {HIGHLIGHTS.map((item, index) => (
+                  <motion.li
+                    key={item.title}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.5, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  >
                     <span className="why-us-list-icon">{item.icon}</span>
                     <div>
                       <p className="why-us-list-title">{item.title}</p>
                       <p className="why-us-list-desc">{item.description}</p>
                     </div>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="why-us-quote">
+          <Reveal as="div" className="why-us-quote" direction="left" delay={0.15}>
             <FaQuoteLeft className="why-us-quote-icon" />
             <p className="why-us-quote-title">
               &ldquo;Fasilitas memadai tempat yang modern&rdquo;
@@ -82,7 +90,7 @@ function WhyUs() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

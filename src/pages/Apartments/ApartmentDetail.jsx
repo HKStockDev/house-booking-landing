@@ -10,6 +10,7 @@ import {
 } from 'react-icons/fa'
 import PageShell from '../../components/PageShell/PageShell.jsx'
 import PageBanner from '../../components/PageBanner/PageBanner.jsx'
+import Reveal from '../../components/Reveal/Reveal.jsx'
 import { APARTMENTS, getApartmentBySlug, formatRupiah } from '../../data/apartments.js'
 import './ApartmentDetail.css'
 
@@ -40,7 +41,7 @@ function ApartmentDetail() {
 
       <section className="section section-cream apartment-detail">
         <div className="container apartment-detail-grid">
-          <div className="apartment-detail-main">
+          <Reveal as="div" className="apartment-detail-main" direction="right">
             <div className="apartment-detail-image">
               <img src={apartment.image} alt={apartment.name} />
               <span className="apartment-detail-tag">{apartment.tag}</span>
@@ -83,9 +84,9 @@ function ApartmentDetail() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <aside className="apartment-detail-sidebar">
+          <Reveal as="aside" className="apartment-detail-sidebar" direction="left" delay={0.1}>
             <div className="apartment-detail-price-card">
               <p className="apartment-detail-price">
                 {formatRupiah(apartment.price)}
@@ -98,20 +99,20 @@ function ApartmentDetail() {
                 <FaArrowLeft /> Kembali Ke Daftar Apartemen
               </Link>
             </div>
-          </aside>
+          </Reveal>
         </div>
       </section>
 
       <section className="section section-cream apartment-detail-related">
         <div className="container">
-          <div className="apartments-list-heading">
+          <Reveal as="div" className="apartments-list-heading">
             <p className="eyebrow">Mungkin Anda Suka</p>
             <h2>Apartemen Lainnya</h2>
-          </div>
+          </Reveal>
 
           <div className="apartment-detail-related-grid">
-            {related.map((item) => (
-              <article className="apartment-card" key={item.slug}>
+            {related.map((item, index) => (
+              <Reveal as="article" className="apartment-card" key={item.slug} delay={index * 0.1}>
                 <div className="apartment-card-image">
                   <img src={item.image} alt={item.name} />
                   <span className="apartment-card-tag">{item.tag}</span>
@@ -136,7 +137,7 @@ function ApartmentDetail() {
                     </Link>
                   </div>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>

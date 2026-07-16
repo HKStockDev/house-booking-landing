@@ -6,8 +6,10 @@ import {
   FaClock,
   FaPaperPlane,
 } from 'react-icons/fa'
+import { AnimatePresence, motion } from 'framer-motion'
 import PageShell from '../../components/PageShell/PageShell.jsx'
 import PageBanner from '../../components/PageBanner/PageBanner.jsx'
+import Reveal from '../../components/Reveal/Reveal.jsx'
 import './Contact.css'
 
 const CONTACT_INFO = [
@@ -56,19 +58,19 @@ function Contact() {
       <section className="section section-cream contact">
         <div className="container">
           <div className="contact-info-grid">
-            {CONTACT_INFO.map((info) => (
-              <div className="contact-info-card" key={info.title}>
+            {CONTACT_INFO.map((info, index) => (
+              <Reveal as="div" className="contact-info-card" key={info.title} delay={index * 0.1}>
                 <span className="contact-info-icon">{info.icon}</span>
                 <h3>{info.title}</h3>
                 {info.lines.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
-              </div>
+              </Reveal>
             ))}
           </div>
 
           <div className="contact-body">
-            <div className="contact-form-wrap">
+            <Reveal className="contact-form-wrap" direction="right">
               <p className="eyebrow">Kirim Pesan</p>
               <h2>Tulis Pesan Untuk Kami</h2>
               <p className="contact-form-lead">
@@ -76,12 +78,20 @@ function Contact() {
                 bawah ini dan tim kami akan segera menghubungi Anda.
               </p>
 
-              {submitted && (
-                <div className="contact-success">
-                  Terima kasih! Pesan Anda telah terkirim, tim kami akan segera
-                  menghubungi Anda.
-                </div>
-              )}
+              <AnimatePresence>
+                {submitted && (
+                  <motion.div
+                    className="contact-success"
+                    initial={{ opacity: 0, height: 0, marginBottom: 0 }}
+                    animate={{ opacity: 1, height: 'auto', marginBottom: 20 }}
+                    exit={{ opacity: 0, height: 0, marginBottom: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    Terima kasih! Pesan Anda telah terkirim, tim kami akan segera
+                    menghubungi Anda.
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <form className="contact-form" onSubmit={handleSubmit}>
                 <div className="contact-form-row">
@@ -134,16 +144,16 @@ function Contact() {
                   Kirim Pesan <FaPaperPlane />
                 </button>
               </form>
-            </div>
+            </Reveal>
 
-            <div className="contact-map">
+            <Reveal className="contact-map" direction="left" delay={0.15}>
               <iframe
                 title="Lokasi HOUSE"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=106.79%2C-6.30%2C106.85%2C-6.24&layer=mapnik"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

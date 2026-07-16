@@ -1,6 +1,17 @@
 import { Link } from 'react-router-dom'
 import { FaChevronRight } from 'react-icons/fa'
+import { motion } from 'framer-motion'
 import './PageBanner.css'
+
+const container = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
+}
+
+const item = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+}
 
 function PageBanner({ eyebrow, title, breadcrumb }) {
   return (
@@ -10,17 +21,28 @@ function PageBanner({ eyebrow, title, breadcrumb }) {
           <span key={i} />
         ))}
       </div>
-      <div className="container">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="page-banner-title">{title}</h1>
+      <motion.div
+        className="container"
+        initial="hidden"
+        animate="visible"
+        variants={container}
+      >
+        {eyebrow && (
+          <motion.p className="eyebrow" variants={item}>
+            {eyebrow}
+          </motion.p>
+        )}
+        <motion.h1 className="page-banner-title" variants={item}>
+          {title}
+        </motion.h1>
         {breadcrumb && (
-          <div className="page-banner-breadcrumb">
+          <motion.div className="page-banner-breadcrumb" variants={item}>
             <Link to="/">Home</Link>
             <FaChevronRight />
             <span>{breadcrumb}</span>
-          </div>
+          </motion.div>
         )}
-      </div>
+      </motion.div>
     </section>
   )
 }

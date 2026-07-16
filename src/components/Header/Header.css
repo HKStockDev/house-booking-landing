@@ -1,12 +1,31 @@
 .site-header {
-  position: relative;
-  z-index: 20;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: box-shadow 0.35s ease;
 }
 
 .topbar {
   background-color: rgba(143, 163, 126, 0.9);
   color: var(--color-white);
   font-size: 13px;
+  max-height: 44px;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+}
+
+.site-header--scrolled .topbar {
+  max-height: 0;
+  opacity: 0;
+}
+
+.site-header--scrolled .navbar {
+  box-shadow: 0 12px 28px rgba(15, 23, 18, 0.16);
+  padding: 14px 0;
+}
+
+.site-header--scrolled:not(.site-header--solid) .navbar {
+  background-color: var(--color-green-dark);
 }
 
 .topbar-inner {
@@ -40,6 +59,7 @@
 .navbar {
   background: transparent;
   padding: 22px 0;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
 }
 
 .site-header--solid {
@@ -108,15 +128,38 @@
   opacity: 0.92;
   transition: opacity 0.2s ease, color 0.2s ease;
   position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-tan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 .nav-links a:hover {
   opacity: 1;
 }
 
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
 .nav-links a.is-active {
   opacity: 1;
   color: var(--color-tan);
+}
+
+.nav-links a.is-active::after {
+  transform: scaleX(1);
 }
 
 .navbar-actions {

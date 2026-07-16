@@ -1,6 +1,7 @@
 import { FaArrowRight, FaPlay, FaStar } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 import { IMAGES, AVATARS } from '../../data/images.js'
+import Reveal from '../Reveal/Reveal.jsx'
 import './Testimonials.css'
 
 const TESTIMONIALS = [
@@ -38,15 +39,20 @@ function Testimonials() {
           </Link>
         </div>
 
-        <div className="testimonials-media">
+        <Reveal as="div" className="testimonials-media" direction="up">
           <img src={IMAGES.testimonialLiving} alt="Ruang tamu apartemen dengan sofa putih" />
           <button type="button" className="testimonials-play" aria-label="Putar video">
             <FaPlay />
           </button>
 
           <div className="testimonial-cards">
-            {TESTIMONIALS.map((testimonial) => (
-              <div className="testimonial-card" key={testimonial.quote}>
+            {TESTIMONIALS.map((testimonial, index) => (
+              <Reveal
+                className="testimonial-card"
+                key={testimonial.quote}
+                delay={0.15 * (index + 1)}
+                direction="right"
+              >
                 <div className="testimonial-stars">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <FaStar key={i} />
@@ -60,10 +66,10 @@ function Testimonials() {
                     <p className="testimonial-role">{testimonial.role}</p>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { FaArrowRight, FaCalendarAlt, FaUser, FaArrowLeft } from 'react-icons/fa'
 import PageShell from '../../components/PageShell/PageShell.jsx'
 import PageBanner from '../../components/PageBanner/PageBanner.jsx'
+import Reveal from '../../components/Reveal/Reveal.jsx'
 import { BLOG_POSTS, getBlogPostBySlug } from '../../data/blogPosts.js'
 import './Blog.css'
 
@@ -21,7 +22,7 @@ function BlogPost() {
 
       <section className="section section-cream blog-post">
         <div className="container blog-post-grid">
-          <article className="blog-post-main">
+          <Reveal as="article" className="blog-post-main" direction="right">
             <div className="blog-post-image">
               <img src={post.image} alt={post.title} />
             </div>
@@ -52,9 +53,9 @@ function BlogPost() {
             <Link to="/blog" className="link-arrow blog-post-back">
               <FaArrowLeft /> Kembali Ke Semua Artikel
             </Link>
-          </article>
+          </Reveal>
 
-          <aside className="blog-post-sidebar">
+          <Reveal as="aside" className="blog-post-sidebar" direction="left" delay={0.1}>
             <h4>Artikel Lainnya</h4>
             <ul className="blog-post-related-list">
               {related.map((item) => (
@@ -76,7 +77,7 @@ function BlogPost() {
                 Lihat Apartemen <FaArrowRight />
               </Link>
             </div>
-          </aside>
+          </Reveal>
         </div>
       </section>
     </PageShell>

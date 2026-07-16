@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa'
 import { BLOG_POSTS } from '../../data/blogPosts.js'
+import Reveal from '../Reveal/Reveal.jsx'
 import './BlogPreview.css'
 
 function BlogPreview() {
@@ -9,7 +10,7 @@ function BlogPreview() {
   return (
     <section className="section section-cream blog-preview">
       <div className="container">
-        <div className="blog-preview-heading">
+        <Reveal as="div" className="blog-preview-heading">
           <div>
             <p className="eyebrow">Baca Blog Kami</p>
             <h2>Postingan Artikel Seru</h2>
@@ -17,11 +18,11 @@ function BlogPreview() {
           <Link to="/blog" className="link-arrow">
             Lihat Semua Blog <FaArrowRight />
           </Link>
-        </div>
+        </Reveal>
 
         <div className="blog-preview-grid">
-          {posts.map((post) => (
-            <article className="blog-preview-card" key={post.slug}>
+          {posts.map((post, index) => (
+            <Reveal as="article" className="blog-preview-card" key={post.slug} delay={index * 0.12}>
               <div className="blog-preview-card-image">
                 <img src={post.image} alt={post.title} />
               </div>
@@ -42,7 +43,7 @@ function BlogPreview() {
                   Baca Artikel <FaArrowRight />
                 </Link>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

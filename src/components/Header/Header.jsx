@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import {
   FaFacebookF,
@@ -21,9 +21,21 @@ const NAV_LINKS = [
 
 function Header({ solid = false }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
-    <header className={`site-header ${solid ? 'site-header--solid' : ''}`}>
+    <header
+      className={`site-header ${solid ? 'site-header--solid' : ''} ${
+        scrolled ? 'site-header--scrolled' : ''
+      }`}
+    >
       <div className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-contact">

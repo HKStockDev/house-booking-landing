@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { FaArrowRight, FaCalendarAlt, FaUser } from 'react-icons/fa'
 import PageShell from '../../components/PageShell/PageShell.jsx'
 import PageBanner from '../../components/PageBanner/PageBanner.jsx'
+import Reveal from '../../components/Reveal/Reveal.jsx'
 import { BLOG_POSTS } from '../../data/blogPosts.js'
 import './Blog.css'
 
@@ -13,8 +14,13 @@ function BlogList() {
       <section className="section section-cream blog-list">
         <div className="container">
           <div className="blog-list-grid">
-            {BLOG_POSTS.map((post) => (
-              <article className="blog-list-card" key={post.slug}>
+            {BLOG_POSTS.map((post, index) => (
+              <Reveal
+                as="article"
+                className="blog-list-card"
+                key={post.slug}
+                delay={Math.min(index * 0.08, 0.32)}
+              >
                 <Link to={`/blog/${post.slug}`} className="blog-list-card-image">
                   <img src={post.image} alt={post.title} />
                 </Link>
@@ -45,7 +51,7 @@ function BlogList() {
                     Baca Artikel <FaArrowRight />
                   </Link>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>

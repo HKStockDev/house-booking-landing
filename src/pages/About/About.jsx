@@ -4,6 +4,7 @@ import PageShell from '../../components/PageShell/PageShell.jsx'
 import PageBanner from '../../components/PageBanner/PageBanner.jsx'
 import Stats from '../../components/Stats/Stats.jsx'
 import CTA from '../../components/CTA/CTA.jsx'
+import Reveal from '../../components/Reveal/Reveal.jsx'
 import { IMAGES } from '../../data/images.js'
 import './About.css'
 
@@ -44,7 +45,7 @@ function About() {
 
       <section className="section section-cream about-intro">
         <div className="container about-intro-grid">
-          <div className="about-intro-media">
+          <Reveal className="about-intro-media" direction="right">
             <img src={IMAGES.whyUsLiving} alt="Ruang tamu apartemen HOUSE" />
             <div className="about-intro-badge">
               <p>
@@ -52,9 +53,9 @@ function About() {
               </p>
               <span>Pengalaman Terbaik</span>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="about-intro-content">
+          <Reveal className="about-intro-content" direction="left" delay={0.1}>
             <p className="eyebrow">Tentang HOUSE</p>
             <h2>Membantu Anda Menemukan Rumah Yang Tepat</h2>
             <p className="about-intro-text">
@@ -71,7 +72,7 @@ function About() {
             <Link to="/apartments" className="btn btn-primary">
               Lihat Apartemen <FaArrowRight />
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -79,18 +80,23 @@ function About() {
 
       <section className="section section-cream about-values">
         <div className="container">
-          <div className="about-values-heading">
+          <Reveal as="div" className="about-values-heading">
             <p className="eyebrow">Nilai Yang Kami Pegang</p>
             <h2>Kenapa Harus Percaya Pada Kami</h2>
-          </div>
+          </Reveal>
 
           <div className="about-values-grid">
-            {VALUES.map((value) => (
-              <div className="about-value-card" key={value.title}>
+            {VALUES.map((value, index) => (
+              <Reveal
+                as="div"
+                className="about-value-card"
+                key={value.title}
+                delay={index * 0.1}
+              >
                 <span className="about-value-icon">{value.icon}</span>
                 <h3>{value.title}</h3>
                 <p>{value.description}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -98,18 +104,23 @@ function About() {
 
       <section className="section section-dark about-team">
         <div className="container">
-          <div className="about-team-heading">
+          <Reveal as="div" className="about-team-heading">
             <p className="eyebrow">Orang - Orang Di Balik HOUSE</p>
             <h2>Tim Kami</h2>
-          </div>
+          </Reveal>
 
           <div className="about-team-grid">
-            {TEAM.map((member) => (
-              <div className="about-team-card" key={member.name}>
+            {TEAM.map((member, index) => (
+              <Reveal
+                as="div"
+                className="about-team-card"
+                key={member.name}
+                delay={index * 0.1}
+              >
                 <img src={member.avatar} alt={member.name} />
                 <h3>{member.name}</h3>
                 <p>{member.role}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
