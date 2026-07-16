@@ -1,0 +1,169 @@
+.why-us-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+}
+
+.why-us-main {
+  flex: 1.4;
+  position: relative;
+}
+
+.why-us-dots {
+  position: absolute;
+  top: -10px;
+  right: 30%;
+}
+
+.why-us-title {
+  font-size: 32px;
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.why-us-body {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.why-us-media {
+  position: relative;
+  flex: 0 0 260px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.why-us-media img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.why-us-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(143, 163, 126, 0.85);
+  color: var(--color-white);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.why-us-play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.why-us-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.why-us-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.why-us-list-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(244, 239, 225, 0.1);
+  color: var(--color-green-light);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.why-us-list-title {
+  font-weight: 600;
+  color: var(--color-white);
+  margin-bottom: 2px;
+}
+
+.why-us-list-desc {
+  font-size: 13.5px;
+  color: var(--color-text-on-dark-muted);
+}
+
+.why-us-quote {
+  flex: 1;
+  background-color: rgba(244, 239, 225, 0.06);
+  border: 1px solid rgba(244, 239, 225, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 40px 34px;
+}
+
+.why-us-quote-icon {
+  font-size: 26px;
+  color: var(--color-green-light);
+  margin-bottom: 18px;
+}
+
+.why-us-quote-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--color-white);
+  margin-bottom: 16px;
+}
+
+.why-us-quote-text {
+  color: var(--color-text-on-dark-muted);
+  font-size: 14.5px;
+  margin-bottom: 26px;
+}
+
+.why-us-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.why-us-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-white);
+  font-size: 14.5px;
+}
+
+.why-us-checklist svg {
+  color: var(--color-green-light);
+}
+
+@media (max-width: 991px) {
+  .why-us-grid {
+    flex-direction: column;
+  }
+
+  .why-us-quote {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .why-us-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .why-us-media {
+    flex: none;
+  }
+}

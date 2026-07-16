@@ -1,0 +1,93 @@
+import { useState } from 'react'
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaPinterestP,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaChevronDown,
+  FaBars,
+  FaTimes,
+} from 'react-icons/fa'
+import './Header.css'
+
+const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Check In - Check Out', href: '#services', dropdown: true },
+  { label: 'Blog', href: '#blog', dropdown: true },
+]
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  return (
+    <header className="site-header" id="home">
+      <div className="topbar">
+        <div className="container topbar-inner">
+          <div className="topbar-contact">
+            <a href="mailto:hello@house.com" className="topbar-item">
+              <FaEnvelope />
+              <span>Hello@Email.com</span>
+            </a>
+            <a href="tel:+62123456789" className="topbar-item">
+              <FaPhoneAlt />
+              <span>( +62 ) 123 456 789</span>
+            </a>
+          </div>
+          <div className="topbar-social">
+            <a href="#" aria-label="Facebook">
+              <FaFacebookF />
+            </a>
+            <a href="#" aria-label="Twitter">
+              <FaTwitter />
+            </a>
+            <a href="#" aria-label="Instagram">
+              <FaInstagram />
+            </a>
+            <a href="#" aria-label="Pinterest">
+              <FaPinterestP />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav className="navbar">
+        <div className="container navbar-inner">
+          <a href="#home" className="brand">
+            <span className="brand-mark">H</span>
+            HOUSE.
+          </a>
+
+          <ul className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
+            {NAV_LINKS.map((link) => (
+              <li key={link.label}>
+                <a href={link.href}>
+                  {link.label}
+                  {link.dropdown && <FaChevronDown className="dropdown-caret" />}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="navbar-actions">
+            <a href="#contact" className="btn btn-light">
+              Get Started
+            </a>
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-label="Toggle navigation"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <FaTimes /> : <FaBars />}
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+  )
+}
+
+export default Header
