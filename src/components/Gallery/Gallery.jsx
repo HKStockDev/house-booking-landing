@@ -1,4 +1,5 @@
 import { FaArrowRight, FaPlay } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
 import { IMAGES } from '../../data/images.js'
 import './Gallery.css'
 
@@ -51,9 +52,9 @@ function Gallery() {
 
         <div className="services-footer-link">
           <span>Lihat Ruangan Lainnya</span>
-          <a href="#contact" className="link-arrow">
+          <Link to="/apartments" className="link-arrow">
             Lihat Selengkapnya <FaArrowRight />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

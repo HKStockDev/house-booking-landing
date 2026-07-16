@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import {
   FaFacebookF,
   FaTwitter,
@@ -6,24 +7,23 @@ import {
   FaPinterestP,
   FaPhoneAlt,
   FaEnvelope,
-  FaChevronDown,
   FaBars,
   FaTimes,
 } from 'react-icons/fa'
 import './Header.css'
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Check In - Check Out', href: '#services', dropdown: true },
-  { label: 'Blog', href: '#blog', dropdown: true },
+  { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Check In - Check Out', to: '/apartments' },
+  { label: 'Blog', to: '/blog' },
 ]
 
-function Header() {
+function Header({ solid = false }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="site-header" id="home">
+    <header className={`site-header ${solid ? 'site-header--solid' : ''}`}>
       <div className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-contact">
@@ -55,26 +55,29 @@ function Header() {
 
       <nav className="navbar">
         <div className="container navbar-inner">
-          <a href="#home" className="brand">
+          <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
             <span className="brand-mark">H</span>
             HOUSE.
-          </a>
+          </Link>
 
           <ul className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
-                <a href={link.href}>
+                <NavLink
+                  to={link.to}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) => (isActive ? 'is-active' : '')}
+                >
                   {link.label}
-                  {link.dropdown && <FaChevronDown className="dropdown-caret" />}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>
 
           <div className="navbar-actions">
-            <a href="#contact" className="btn btn-light">
+            <Link to="/contact" className="btn btn-light">
               Get Started
-            </a>
+            </Link>
             <button
               type="button"
               className="menu-toggle"

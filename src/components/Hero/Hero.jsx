@@ -1,4 +1,5 @@
 import { FaPlay } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
 import Header from '../Header/Header.jsx'
 import { IMAGES } from '../../data/images.js'
 import './Hero.css'
@@ -28,9 +29,9 @@ function Hero() {
             <a href="#services" className="btn btn-primary">
               Lihat Selengkapnya
             </a>
-            <a href="#contact" className="btn btn-light">
+            <Link to="/apartments" className="btn btn-light">
               Sewa Sekarang
-            </a>
+            </Link>
           </div>
         </div>
 

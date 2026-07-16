@@ -1,4 +1,5 @@
 import { FaArrowRight, FaPlay, FaStar } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
 import { IMAGES, AVATARS } from '../../data/images.js'
 import './Testimonials.css'
 
@@ -32,9 +33,9 @@ function Testimonials() {
               <span key={i} />
             ))}
           </div>
-          <a href="#contact" className="link-arrow">
+          <Link to="/contact" className="link-arrow">
             See All Reviews <FaArrowRight />
-          </a>
+          </Link>
         </div>
 
         <div className="testimonials-media">

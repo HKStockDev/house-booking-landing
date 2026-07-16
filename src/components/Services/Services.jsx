@@ -1,5 +1,6 @@
 import { FaAward, FaRegCalendarAlt, FaArrowRight } from 'react-icons/fa'
 import { PiCompassToolLight, PiHouseLineLight, PiPaintRollerLight } from 'react-icons/pi'
+import { Link } from 'react-router-dom'
 import { IMAGES } from '../../data/images.js'
 import './Services.css'
 
@@ -76,9 +77,9 @@ function Services() {
               ))}
             </ul>
 
-            <a href="#contact" className="btn btn-primary">
+            <Link to="/apartments" className="btn btn-primary">
               Lihat Selengkapnya <FaArrowRight />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -101,18 +102,18 @@ function Services() {
               <span className="service-card-icon">{card.icon}</span>
               <h3>{card.title}</h3>
               <p>{card.description}</p>
-              <a href="#contact" className="btn btn-primary btn-sm">
+              <Link to="/apartments" className="btn btn-primary btn-sm">
                 Lihat Selengkapnya <FaArrowRight />
-              </a>
+              </Link>
             </div>
           ))}
         </div>
 
         <div className="services-footer-link">
           <span>Lihat Seluruh Layanan</span>
-          <a href="#contact" className="link-arrow">
+          <Link to="/apartments" className="link-arrow">
             Lihat Selengkapnya <FaArrowRight />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

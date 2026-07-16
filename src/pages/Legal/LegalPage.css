@@ -1,0 +1,24 @@
+.legal-page-inner {
+  max-width: 760px;
+}
+
+.legal-page-updated {
+  color: var(--color-text-muted);
+  font-size: 13.5px;
+  font-style: italic;
+  margin-bottom: 34px;
+}
+
+.legal-page-section {
+  margin-bottom: 30px;
+}
+
+.legal-page-section h2 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.legal-page-section p {
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}

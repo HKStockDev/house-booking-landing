@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import {
   FaFacebookF,
   FaTwitter,
@@ -10,13 +11,20 @@ import {
 } from 'react-icons/fa'
 import './Footer.css'
 
-const QUICK_LINKS = ['Home', 'About Us', 'Check-in Check-out', 'Layanan', 'Blog']
+const QUICK_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Check-in Check-out', to: '/apartments' },
+  { label: 'Layanan', to: '/#services' },
+  { label: 'Blog', to: '/blog' },
+]
+
 const SITE_LINKS = [
-  'Syarat dan ketentuan',
-  'Disclaimer',
-  'Hubungi kami',
-  'GDPR',
-  'Aturan pemakaian',
+  { label: 'Syarat dan ketentuan', to: '/terms' },
+  { label: 'Disclaimer', to: '/disclaimer' },
+  { label: 'Hubungi kami', to: '/contact' },
+  { label: 'GDPR', to: '/gdpr' },
+  { label: 'Aturan pemakaian', to: '/usage-rules' },
 ]
 
 function Footer() {
@@ -24,10 +32,10 @@ function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <a href="#home" className="brand">
+          <Link to="/" className="brand">
             <span className="brand-mark">H</span>
             HOUSE.
-          </a>
+          </Link>
           <div className="footer-social">
             <a href="#" aria-label="Facebook">
               <FaFacebookF />
@@ -48,10 +56,10 @@ function Footer() {
           <h4>Quick Links</h4>
           <ul>
             {QUICK_LINKS.map((link) => (
-              <li key={link}>
-                <a href="#home">
-                  <FaChevronRight /> {link}
-                </a>
+              <li key={link.label}>
+                <Link to={link.to}>
+                  <FaChevronRight /> {link.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -61,10 +69,10 @@ function Footer() {
           <h4>Site Links</h4>
           <ul>
             {SITE_LINKS.map((link) => (
-              <li key={link}>
-                <a href="#home">
-                  <FaChevronRight /> {link}
-                </a>
+              <li key={link.label}>
+                <Link to={link.to}>
+                  <FaChevronRight /> {link.label}
+                </Link>
               </li>
             ))}
           </ul>

@@ -42,6 +42,18 @@
   padding: 22px 0;
 }
 
+.site-header--solid {
+  background-color: var(--color-green-dark);
+}
+
+.site-header--solid .navbar {
+  background-color: var(--color-green-dark);
+}
+
+.site-header--solid .brand {
+  color: var(--color-white);
+}
+
 .navbar-inner {
   display: flex;
   align-items: center;
@@ -94,16 +106,17 @@
   align-items: center;
   gap: 6px;
   opacity: 0.92;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  position: relative;
 }
 
 .nav-links a:hover {
   opacity: 1;
 }
 
-.dropdown-caret {
-  font-size: 10px;
-  opacity: 0.75;
+.nav-links a.is-active {
+  opacity: 1;
+  color: var(--color-tan);
 }
 
 .navbar-actions {

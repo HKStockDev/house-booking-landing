@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { IMAGES } from '../../data/images.js'
 import './CTA.css'
 
@@ -21,9 +22,9 @@ function CTA() {
           <div className="cta-content">
             <h2>Tempati Apartemen Terbaik Sesuai Impian Anda</h2>
             <p>Tersedia banyak sekali apartemen terbaik yang siap anda tempati</p>
-            <a href="#contact" className="btn btn-primary">
+            <Link to="/apartments" className="btn btn-primary">
               Get Started
-            </a>
+            </Link>
           </div>
         </div>
       </div>

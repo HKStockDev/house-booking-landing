@@ -1,0 +1,50 @@
+.page-banner {
+  position: relative;
+  background-color: var(--color-green-dark);
+  color: var(--color-text-on-dark);
+  padding: 64px 0 54px;
+  overflow: hidden;
+}
+
+.page-banner-dots {
+  position: absolute;
+  top: 30px;
+  right: 8%;
+}
+
+.page-banner-title {
+  color: var(--color-white);
+  font-size: 38px;
+}
+
+.page-banner-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: var(--color-text-on-dark-muted);
+}
+
+.page-banner-breadcrumb a {
+  color: var(--color-text-on-dark-muted);
+  transition: color 0.2s ease;
+}
+
+.page-banner-breadcrumb a:hover {
+  color: var(--color-white);
+}
+
+.page-banner-breadcrumb svg {
+  font-size: 9px;
+}
+
+@media (max-width: 576px) {
+  .page-banner-title {
+    font-size: 28px;
+  }
+
+  .page-banner-dots {
+    display: none;
+  }
+}
